@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:90%;
+  max-width:360px;
+  padding:24px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.photo-frame{
+  padding:10px;
+  border-radius:18px;
+  background:repeating-linear-gradient(
+    45deg,#ff6b81,#ff6b81 10px,#ffb6c1 10px,#ffb6c1 20px
+  );
+  margin-bottom:18px;
+}
+
+.photo-frame img{
+  width:100%;
+  border-radius:14px;
+}
+
+h1{
+  font-size:20px;
+  margin-bottom:20px;
+  color:#333;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+}
+
+button{
+  width:48%;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#e63946;
+  color:#fff;
+}
+
+/* BOTÓN NO FANTASMA */
+.no-placeholder{
+  background:#f1f1f1;
+  color:#555;
+  opacity:0;
+}
+
+/* BOTÓN NO REAL */
+.no-real{
+  background:#f1f1f1;
+  color:#555;
+  position:fixed;
+  width:48%;
+  max-width:170px;
+  z-index:10;
+  animation:shake .3s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translate(0)}
+  25%{transform:translate(-2px,2px)}
+  50%{transform:translate(2px,-2px)}
+  75%{transform:translate(-2px,-2px)}
+  100%{transform:translate(0)}
+}
+
+.emoji{
+  font-size:60px;
+  margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <div class="photo-frame">
+    <img src="foto.jpg">
+  </div>
+
+  <h1>
+    👑 Mi princesa,<br>
+    ¿le gustaría ser mi<br>
+    <strong>SAN VALENTÍN</strong>? 💖
+  </h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="si()">Sí 💘</button>
+    <button class="no-placeholder">No 🤍</button>
+  </div>
+
+</div>
+
+<!-- BOTÓN NO REAL -->
+<button class="no-real" id="noBtn"
+  onmouseover="moverNo()"
+  ontouchstart="moverNo()"
+  onclick="no()"
+> 
+No🤍
+</button>
+
+<script>
+function moverNo(){
+  const btn=document.getElementById("noBtn");
+  const x=Math.random()*(window.innerWidth-btn.offsetWidth);
+  const y=Math.random()*(window.innerHeight-btn.offsetHeight);
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+function si(){
+  document.getElementById("card").innerHTML=`
+    <div class="emoji">😊💖</div>
+    <h1>Me hizo muy feliz</h1>
+    <p>Haga una captura y envíemela por WhatsApp 🥰</p>
+  `;
+}
+
+function no(){
+  document.getElementById("card").innerHTML=`
+    <div class="emoji">🥺💔</div>
+    <h1>¿Está segura, mi Anita?</h1>
+  `;
+}
+</script>
+
+</body>
+</html>
